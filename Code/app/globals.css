@@ -610,3 +610,63 @@ html.js:not(.intro-skip):not(.intro-seen) body {
     height: 100%;
   }
 }
+
+/* ---------- Project showcase ---------- */
+
+/* Pointer-follow glare on project frames (position set from JS as --mx/--my) */
+.glare {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgb(255 255 255 / 0.22), transparent 45%);
+  mix-blend-mode: soft-light;
+}
+.group:hover .glare,
+[data-glare]:hover .glare {
+  opacity: 1;
+}
+
+.ai-badge {
+  color: var(--color-ink);
+  background: linear-gradient(100deg, var(--color-sol), #ffd978 45%, #9be7f3);
+  box-shadow: 0 4px 14px -6px rgb(255 194 61 / 0.9);
+}
+
+/* Spotlight: the lead project's accent colour blooms behind it */
+.spotlight-glow {
+  inset: -30% -10% auto auto;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 55%, transparent), transparent);
+  filter: blur(30px);
+  opacity: 0.7;
+  animation: spot-in 0.9s var(--ease-out-soft) both;
+}
+.spotlight {
+  animation: spot-card 0.6s var(--ease-out-soft) both;
+}
+@keyframes spot-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+@keyframes spot-card {
+  from {
+    opacity: 0.4;
+    translate: 0 14px;
+  }
+}
+
+.dialog-glow {
+  background: radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%);
+  transition: background 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight,
+  .spotlight-glow {
+    animation: none;
+  }
+}
