@@ -1,59 +1,63 @@
 # Diego Silveira
-**Creative Developer | Design, Video & Growth Marketing**
+**Full-Stack Web & Mobile Developer | AI & Automation**
+São Paulo, Brazil
 
 
 ## Professional Summary
-Brazil-based creative developer with **10 years of multidisciplinary experience (2016-2026)** combining front-end engineering, graphic design, video editing, performance marketing, and business operations. Builds accessible, conversion-oriented digital experiences; develops cohesive brand and content systems; and translates commercial priorities into measurable execution. Comfortable owning projects from discovery and creative strategy through development, launch, analytics, and stakeholder reporting.
+Full-stack web and mobile developer who designs, builds and ships complete products: fast, secure web platforms, native and cross-platform iOS and Android apps, APIs and cloud infrastructure, and AI features that make them smarter. Works end to end, from UX and UI through back end, data, deployment and app-store release, for restaurants, clinics, real estate, media, travel, fitness and AI-creativity products.
 
-## Selected Career Highlights
-- **20+** — websites and digital experiences delivered
-- **24%** — increase in qualified inquiries for a sample B2B campaign
-- **12 hrs/wk** — reduction in manual operational work through automation
+## Highlights
+- **23** web and mobile products designed, built and shipped
+- **16** web platforms and **7** mobile apps for iOS and Android
+- **6** AI-powered products (vision, generative media, recommendations)
+- **80** technologies across front end, back end, cloud, mobile and AI
 
-## Core Expertise
-- **Development & UX:** React, Next.js, TypeScript, JavaScript, HTML/CSS, responsive UI, WordPress, accessibility, technical SEO, Git
-- **Graphic Design:** Brand identity, typography, layout, print/digital production, Figma, Illustrator, Photoshop, InDesign
-- **Video & Motion:** Premiere Pro, After Effects, DaVinci Resolve, storyboarding, color correction, subtitles, short-form editing
-- **Marketing & Analytics:** Campaign strategy, landing pages, SEO, paid-social creative, email, A/B testing, GA4, GTM, Looker Studio
-- **Business Support:** Client discovery, proposals, estimates, CRM workflows, vendor coordination, SOPs, reporting, stakeholder management
+## Skills
 
-## Professional Experience
-### Senior Creative Developer & Marketing Operations Lead
-**Independent Consulting  |  São Paulo, Brazil** | Nov 2021 - Present
-- Led end-to-end delivery of responsive websites, landing pages, and reusable UI components across **18+ client engagements**, combining React/Next.js, accessibility, search visibility, and maintainable design systems.
-- Redesigned a service-business website and conversion funnel, reducing median page-load time by **38%** and increasing lead-form conversion by **21%** over six months.
-- Directed brand identities, campaign graphics, product demonstrations, and **50+ edited video assets annually**, ensuring consistent messaging across web, social, and sales channels.
-- Implemented GA4/GTM event measurement, reporting dashboards, and structured creative tests, contributing to a **24% uplift in qualified inquiries** for a representative B2B campaign.
-- Automated client intake, approval tracking, CRM updates, and weekly reporting, eliminating approximately **12 hours of manual work per week**.
-- Partnered with business owners on project estimates, proposals, launch plans, vendor coordination, and clear executive-ready performance updates.
+### 1. Core Web Development
+HTML5, CSS3, JavaScript, TypeScript, Responsive Design, Web Security, Performance Optimization
 
-### Digital Experience Designer & Front-End Developer
-**Estúdio Norte Digital  |  Belo Horizonte, Brazil** | Jan 2019 - Oct 2021
-- Developed **12 responsive brand and e-commerce experiences** using JavaScript, HTML/CSS, WordPress, and component-based design workflows, from wireframe through QA and release.
-- Created integrated visual systems for web pages, digital ads, email campaigns, and presentation materials, aligning design execution with customer journeys and campaign goals.
-- Produced animated explainers, social videos, and launch edits with platform-specific formats, motion graphics, captions, and basic sound treatment.
-- Coordinated designers, marketers, and account teams on briefing, feedback, estimates, and delivery; reduced average asset approval cycles by **20%**.
+### 2. Front-End Frameworks & UI
+React.js, Next.js, Vue.js, Nuxt.js, Tailwind CSS, UX/UI Integration, Jest (Testing)
 
-### Multimedia Designer & Marketing Support Specialist
-**Mercado Sul Digital  |  Curitiba, Brazil** | Nov 2016 - Dec 2018
-- Designed social campaigns, product catalogs, promotional banners, print collateral, and image assets, creating repeatable templates for consistent brand execution.
-- Edited promotional clips, tutorials, and short-form marketing videos with captions and format variants, improving average view-through rate by **18%** in a selected campaign.
-- Maintained WordPress content and lightweight HTML/CSS promotions while assisting with campaign calendars, lead lists, vendor follow-up, quotes, and sales documentation.
+### 3. Back-End & Server Technologies
+Node.js, Express.js, NestJS, PHP, Laravel, Python, Django, FastAPI, REST, GraphQL, SOAP, Authentication (JWT/OAuth)
+
+### 4. Databases & Cloud
+MySQL, MongoDB, PostgreSQL, Redis, Firebase, Supabase, AWS, Vercel, Netlify, Docker, CI/CD, Serverless, Caching
+
+### 5. AI & Automation
+TensorFlow, PyTorch, OpenAI API, ChatGPT, LangChain, LlamaIndex, Hugging Face, RAG, Vector Databases, Multi-Agent Systems, Prompt Engineering, Context Memory, n8n, Zapier, Make, Automation
+
+### 6. Chatbots & Integrations
+Dialogflow, Rasa, Botpress, Stripe, Webhooks, API Integration, ERP, CRM
+
+### 7. Tools & Methodologies
+Git, GitHub, DevOps, Agile, Cloud Hosting, Performance Monitoring
+
+### 8. Core Mobile Development
+- **iOS:** Swift, SwiftUI, UIKit, Xcode
+- **Android:** Kotlin, Java, Android SDK, Android Studio
+- **Cross-platform:** React Native, Flutter (Dart), Expo
 
 ## Selected Projects
-### B2B lead-generation experience
-*Development + marketing* — Built a responsive landing-page system, reusable page sections, CRM handoffs, and GA4 event tracking to connect campaign traffic with qualified leads.
 
-### Multichannel launch content kit
-*Graphic design + video* — Established launch templates, motion guidelines, video edits in multiple aspect ratios, subtitles, and asset naming conventions for efficient cross-channel publishing.
+### Mobile apps
+- **Fynix** — AI-powered fitness companion: meal recognition from a photo, calorie and macro estimation, AI fitness assistant. *Flutter, Python, FastAPI, TensorFlow, OpenAI API, Firebase*
+- **Luméa AI** — AI skincare companion: selfie-based skin analysis, personalised routines and in-app shopping. *Flutter, FastAPI, PostgreSQL, OpenAI API, Stripe*
+- **Photix** — AI creativity studio: text-to-image, style transform, AI avatars and image editing. *Flutter, Python, PyTorch, Hugging Face, FastAPI*
+- **Vidora AI** — AI video generator: script, visuals, voice and music from one idea. *React Native, Expo, Node.js, OpenAI API, AWS*
+- **Nomadstay** — travel stays app with real-time homes, AI-assisted search and payments. *React Native, Next.js, Node.js, PostgreSQL, Firebase, OpenAI API, Stripe*
+- **Style** — fashion shopping app on the App Store and Google Play: 500+ products, 10K+ customers. *React Native, Expo, Node.js, MongoDB, Stripe*
+- **Dental Clinic Manager** — clinic management app with appointments, patients, treatments and billing services. *React Native, TypeScript, NestJS, REST, JWT/OAuth, PostgreSQL*
 
-### Client delivery & sales operations hub
-*Business support + automation* — Created proposal templates, intake forms, delivery checklists, and a reporting workflow to improve transparency from discovery to post-launch review.
-
-## Education & Professional Development
-- **Bachelor of Technology, Multimedia Production** — Universidade Anhembi Morumbi  |  São Paulo, Brazil  |  2016
-- **Ongoing professional development** — React/TypeScript, accessible UI, UX research, digital analytics, creative production, and marketing experimentation
-
-## Languages
-Portuguese (native)  |  English (professional working proficiency)
-
+### Web platforms
+- **MEGASIS** — editorial platform for science, technology, culture, health and video. *Next.js, Node.js, PostgreSQL, Cloudinary, YouTube Data API*
+- **Uptown** — real-estate discovery with map search and trusted agents. *Next.js, Node.js, PostgreSQL, Google Maps API, Stripe*
+- **Medica** — healthcare platform: services, specialists and online booking. *Next.js, TypeScript, Tailwind CSS, Framer Motion, Headless CMS*
+- **Nexify** — streaming platform with personalised watchlist and offline downloads on mobile. *Next.js, React Native, Node.js, Redis, AWS*
+- **Petvet** — pet care, grooming and appointment booking. *Next.js, Node.js, PostgreSQL, Stripe, Google Maps API*
+- **Passion for Cooking** — recipes, chef profiles, video lessons and AI recipe suggestions. *Next.js, Node.js, PostgreSQL, OpenAI API, YouTube Data API*
+- **Gourmet**, **Risotto** — restaurant experiences with menus and reservations. *Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL*
+- **Kayelux**, **WellSpa** — beauty and spa websites with online booking. *React.js, Next.js, Tailwind CSS, Node.js, MongoDB, Vercel*
+- **Toothcare**, **Law Firm**, **TopModel**, **OCCUPY**, **Wiser University**, **Nurture** — clinic, legal, agency, corporate and education websites. *React.js, Next.js, TypeScript, Redux, Tailwind CSS, Node.js*
