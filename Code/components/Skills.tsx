@@ -9,20 +9,24 @@ import { Icon } from "./Icons";
 import { Kicker, SectionTitle, Texture, delay } from "./ui";
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   Skills — eight groups on a bento of shaped cards. Every technology that ships
-   in the showcase is highlighted with a sun dot and a project count; selecting
-   it filters the Projects section to the work built with it.
+   Skills — ten groups across code, design and video on a bento of shaped cards.
+   Every technology that ships in the showcase is highlighted with a sun dot and a
+   project count; selecting it filters the Projects section to the work built with
+   it. The design and video cards link to the Design lab and the AI Studio.
    ───────────────────────────────────────────────────────────────────────────── */
 
-type Shape = "tab" | "arch" | "rise" | "leaf" | "film" | "plain";
+type Shape = "tab" | "arch" | "rise" | "leaf" | "film" | "swatch" | "plain";
+type Look = { shape: Shape; span: string; tone: string; dark?: boolean; file?: string; link?: { href: string; key: "designLink" | "videoLink" } };
 
-const LOOK: Record<SkillGroupId, { shape: Shape; span: string; tone: string; dark?: boolean; file?: string }> = {
+const LOOK: Record<SkillGroupId, Look> = {
   web: { shape: "tab", span: "lg:col-span-4", tone: "bg-coral text-paper", file: "index.html" },
   frontend: { shape: "arch", span: "lg:col-span-4", tone: "bg-mar text-paper" },
   backend: { shape: "rise", span: "lg:col-span-4", tone: "bg-azul text-paper" },
+  design: { shape: "swatch", span: "lg:col-span-6", tone: "bg-coral text-paper", link: { href: "#work", key: "designLink" } },
+  video: { shape: "film", span: "lg:col-span-6", tone: "bg-ink text-paper", link: { href: "#studio", key: "videoLink" } },
   ai: { shape: "plain", span: "lg:col-span-7", tone: "bg-sol text-ink", dark: true },
   data: { shape: "leaf", span: "lg:col-span-5", tone: "bg-mata text-paper" },
-  mobile: { shape: "film", span: "lg:col-span-6", tone: "bg-ink text-paper" },
+  mobile: { shape: "tab", span: "lg:col-span-6", tone: "bg-azul text-paper", file: "App.swift" },
   chat: { shape: "arch", span: "md:col-span-1 lg:col-span-3", tone: "bg-coral text-paper" },
   tools: { shape: "rise", span: "md:col-span-1 lg:col-span-3", tone: "bg-mata text-paper" },
 };
@@ -33,6 +37,7 @@ const RADIUS: Record<Shape, string> = {
   rise: "28px 120px 28px 28px",
   leaf: "110px 28px 110px 28px",
   film: "22px",
+  swatch: "28px 28px 120px 28px",
   plain: "36px",
 };
 
@@ -79,7 +84,7 @@ function Card({ g, i, children }: { g: SkillGroup; i: number; children: ReactNod
   return (
     <div data-reveal style={delay((i % 3) * 110)} className={`drop-soft ${look.span} ${look.shape === "tab" ? "pt-10" : ""}`}>
       <article
-        className={`relative flex h-full flex-col overflow-hidden p-7 sm:p-9 ${look.dark ? "bg-[#0f2620] text-paper" : "bg-paper ring-1 ring-line"} ${look.shape === "arch" ? "pt-14 sm:pt-16" : ""} ${look.shape === "film" ? "py-12 sm:py-14" : ""}`}
+        className={`relative flex h-full flex-col overflow-hidden p-7 sm:p-9 ${look.dark ? "bg-[#0f2620] text-paper" : "bg-paper ring-1 ring-line"} ${look.shape === "arch" ? "pt-14 sm:pt-16" : ""} ${look.shape === "film" ? "py-12 sm:py-14" : ""} ${look.shape === "swatch" ? "pt-12 sm:pt-14" : ""}`}
         style={{ borderRadius: RADIUS[look.shape], borderTopLeftRadius: look.shape === "tab" ? 0 : undefined, overflow: look.shape === "tab" ? "visible" : undefined }}
       >
         {look.shape === "tab" && (
@@ -99,6 +104,14 @@ function Card({ g, i, children }: { g: SkillGroup; i: number; children: ReactNod
               <Perforations />
             </div>
           </>
+        )}
+        {look.shape === "swatch" && (
+          // Brazilian palette strip, like the top of a colour swatch card
+          <div aria-hidden className="absolute inset-x-0 top-0 flex h-3.5">
+            {["bg-mata", "bg-sol", "bg-coral", "bg-mar", "bg-azul", "bg-ink"].map((c) => (
+              <span key={c} className={`flex-1 ${c}`} />
+            ))}
+          </div>
         )}
         {look.dark && (
           <>
@@ -120,6 +133,12 @@ function Card({ g, i, children }: { g: SkillGroup; i: number; children: ReactNod
         </div>
         <h3 className="relative mt-6 font-display text-[clamp(1.55rem,2vw,2.1rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">{t.skills.groups[g.id]}</h3>
         <div className="relative mt-auto pt-6">{children}</div>
+        {look.link && (
+          <a href={look.link.href} className="link-sweep relative mt-6 inline-flex items-center gap-2 self-start text-[15px] font-extrabold">
+            {t.skills[look.link.key]}
+            <Icon name="arrowRight" className="size-4" strokeWidth={3} />
+          </a>
+        )}
       </article>
     </div>
   );

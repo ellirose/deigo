@@ -3,7 +3,7 @@ import type { IconName } from "@/components/Icons";
 /* Skill groups. Technology names stay in English in every language (as on
    Brazilian tech CVs); group titles come from the dictionary (t.skills.groups). */
 
-export type SkillGroupId = "web" | "frontend" | "backend" | "data" | "ai" | "chat" | "tools" | "mobile";
+export type SkillGroupId = "web" | "frontend" | "backend" | "design" | "video" | "data" | "ai" | "chat" | "tools" | "mobile";
 
 export type SkillGroup = {
   id: SkillGroupId;
@@ -28,6 +28,43 @@ export const SKILLS: SkillGroup[] = [
     id: "backend",
     icon: "server",
     items: ["Node.js", "Express.js", "NestJS", "PHP", "Laravel", "Python", "Django", "FastAPI", "REST", "GraphQL", "SOAP", "Authentication (JWT/OAuth)"],
+  },
+  {
+    id: "design",
+    icon: "pen",
+    items: [
+      "Brand Identity",
+      "Logo Design",
+      "Typography",
+      "Layout & Editorial",
+      "Posters & Social Media",
+      "Illustration",
+      "Apparel & Uniform Design",
+      "Print Production",
+      "UI/UX Design",
+      "Figma",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Adobe InDesign",
+    ],
+  },
+  {
+    id: "video",
+    icon: "film",
+    items: [
+      "Video Editing",
+      "Motion Graphics",
+      "Storyboarding",
+      "Color Grading",
+      "Sound Design",
+      "Subtitles & Captions",
+      "Short-Form Video",
+      "AI Video Generation",
+      "Art Direction",
+      "Adobe Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve",
+    ],
   },
   {
     id: "data",
