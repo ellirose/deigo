@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useI18n } from "./i18n";
 import { Icon, type IconName } from "./Icons";
 
-const ICONS: IconName[] = ["code", "brand", "layers", "play", "web", "chart", "gauge"];
+const ICONS: IconName[] = ["web", "phone", "code", "server", "brain", "rocket", "cloud"];
 
 export default function Marquee() {
   const { t } = useI18n();

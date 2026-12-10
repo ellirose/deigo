@@ -11,14 +11,14 @@ const STEPS: { icon: IconName; pin: string; tone: string; rot: number }[] = [
   { icon: "pen", pin: "bg-mar", tone: "bg-coral text-paper", rot: 1.2 },
   { icon: "code", pin: "bg-sol", tone: "bg-mata text-paper", rot: -0.8 },
   { icon: "rocket", pin: "bg-mata", tone: "bg-mar text-paper", rot: 1.6 },
-  { icon: "chart", pin: "bg-azul", tone: "bg-azul text-paper", rot: -1.2 },
+  { icon: "gauge", pin: "bg-azul", tone: "bg-azul text-paper", rot: -1.2 },
 ];
-const SIG_ICON: IconName[] = ["web", "film", "briefcase"];
+const SIG_ICON: IconName[] = ["gauge", "server", "brain"];
 
 export default function Process() {
   const { t } = useI18n();
   return (
-    <section aria-labelledby="process-title" className="relative isolate overflow-hidden py-28 lg:py-36">
+    <section id="process" aria-labelledby="process-title" className="relative isolate overflow-hidden py-28 lg:py-36">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[url(/textures/wood.jpg)] bg-cover bg-center" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-sand/60" />
 
@@ -80,10 +80,10 @@ export default function Process() {
 
         {/* Signature engagements on clipboards */}
         <h3 data-reveal className="mt-24 font-display text-[clamp(1.9rem,3vw,2.8rem)] font-extrabold tracking-[-0.03em]">
-          {t.process.signatureTitle}
+          {t.process.principlesTitle}
         </h3>
         <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-7">
-          {t.process.signature.map((s, i) => (
+          {t.process.principles.map((s, i) => (
             <article key={i} data-reveal style={delay(i * 120)} className="clipboard group relative rounded-[28px] bg-paper px-7 pb-8 pt-14 shadow-soft ring-1 ring-line transition duration-500 hover:-translate-y-2 hover:shadow-lift">
               <span aria-hidden className="absolute -top-4 left-1/2 flex h-9 w-28 -translate-x-1/2 items-center justify-center rounded-xl bg-mata-deep shadow-soft">
                 <span className="h-2.5 w-12 rounded-full bg-sand/80" />

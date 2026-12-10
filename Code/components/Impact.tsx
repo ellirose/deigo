@@ -2,17 +2,19 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { PROJECTS } from "@/lib/projects";
+import { SKILL_COUNT } from "@/lib/skills";
 import { useI18n } from "./i18n";
 import { Icon, type IconName } from "./Icons";
 import { Kicker, SectionTitle, Texture, delay, useInView } from "./ui";
 
 const STATS: { value: number; prefix: string; suffix: string; icon: IconName; color: string; ring: string }[] = [
-  { value: 38, prefix: "−", suffix: "%", icon: "gauge", color: "text-mata", ring: "border-mata" },
-  { value: 21, prefix: "+", suffix: "%", icon: "chart", color: "text-coral", ring: "border-coral" },
-  { value: 24, prefix: "+", suffix: "%", icon: "search", color: "text-azul", ring: "border-azul" },
-  { value: 12, prefix: "", suffix: "h", icon: "rocket", color: "text-mar", ring: "border-mar" },
-  { value: 20, prefix: "−", suffix: "%", icon: "check", color: "text-mata", ring: "border-sol" },
-  { value: 20, prefix: "", suffix: "+", icon: "web", color: "text-coral", ring: "border-azul" },
+  { value: PROJECTS.length, prefix: "", suffix: "", icon: "rocket", color: "text-mata", ring: "border-mata" },
+  { value: PROJECTS.filter((p) => p.kind === "web").length, prefix: "", suffix: "", icon: "web", color: "text-coral", ring: "border-coral" },
+  { value: PROJECTS.filter((p) => p.kind === "mobile").length, prefix: "", suffix: "", icon: "phone", color: "text-azul", ring: "border-azul" },
+  { value: PROJECTS.filter((p) => p.ai).length, prefix: "", suffix: "", icon: "brain", color: "text-mar", ring: "border-mar" },
+  { value: SKILL_COUNT, prefix: "", suffix: "", icon: "code", color: "text-mata", ring: "border-sol" },
+  { value: new Set(PROJECTS.map((p) => p.industry)).size, prefix: "", suffix: "", icon: "globe", color: "text-coral", ring: "border-azul" },
 ];
 
 function CountUp({ to, prefix, suffix }: { to: number; prefix: string; suffix: string }) {
@@ -65,7 +67,7 @@ export default function Impact() {
   }, []);
 
   return (
-    <section aria-labelledby="impact-title" className="relative bg-sand py-24 lg:py-32">
+    <section id="numbers" aria-labelledby="impact-title" className="relative bg-sand py-24 lg:py-32">
       <Texture src="/textures/plaster.jpg" size={460} opacity={0.5} />
       <div className="relative mx-auto max-w-[1480px] px-5 sm:px-8 lg:px-12">
         <div data-reveal="clip" className="relative h-[clamp(380px,44vw,560px)] overflow-hidden rounded-[44px] shadow-lift">

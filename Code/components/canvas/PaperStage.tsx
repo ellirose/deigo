@@ -5,23 +5,23 @@ import type { Cat, WorkItem } from "@/lib/work";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    PaperStage — every project is printed on a sheet of paper, and each sheet leaves
-   the stack with a technique that suits its discipline: brand marks dissolve into
-   stardust that swirls and re-forms as the next print, posters turn like glossy
-   magazine pages, web prints tear apart, apps drift away as glittering dust,
-   illustrations flip as 3D shutters, styling looks ripple over as a mosaic and
-   uniforms burst into shards. Everything is real geometry: textured polygons and
+   the stack with its own technique: prints tear apart, drift away as glittering
+   dust, dissolve into stardust that re-forms as the next print, turn like glossy
+   magazine pages, flip as 3D shutters, ripple over as a mosaic or burst into
+   shards. Web & app showcases rotate through all seven. Everything is real geometry: textured polygons and
    particles projected with perspective, lit with a soft diffuse + specular model.
    ───────────────────────────────────────────────────────────────────────────── */
 
 export type Technique = "pageTurn" | "tear" | "particles" | "strips" | "reform" | "shatter" | "mosaic" | "fade";
 export type StageHandle = { next: () => void; prev: () => void; setPaused: (p: boolean) => void };
 
+const ROTATION: Technique[] = ["tear", "particles", "reform", "pageTurn", "strips", "mosaic", "shatter"];
+
 export function techniqueFor(item: WorkItem, index: number): Technique {
   switch (item.cat) {
     case "web":
-      return "tear";
     case "app":
-      return "particles";
+      return ROTATION[index % ROTATION.length];
     case "brand":
       return "reform";
     case "poster":
@@ -314,7 +314,7 @@ export default function PaperStage({
       g.font = `italic ${Math.round(tw * 0.075)}px ${serif}`;
       g.fillText("Diego Silveira", tw / 2, th / 2);
       g.font = `700 ${Math.round(tw * 0.026)}px ${mono}`;
-      g.fillText("DESIGN · CODE · MOTION", tw / 2, th / 2 + tw * 0.08);
+      g.fillText("WEB · MOBILE · AI", tw / 2, th / 2 + tw * 0.08);
       g.restore();
       backTex = c;
       return c;
@@ -333,7 +333,7 @@ export default function PaperStage({
       g.fillStyle = PAPER;
       g.fillRect(0, 0, tw, th);
       const m = tw * 0.05;
-      const band = tw * 0.15;
+      const band = tw > th ? Math.max(tw * 0.1, th - m - (tw - 2 * m) * (items[i].h / items[i].w)) : tw * 0.15;
       const ax = m;
       const ay = m;
       const aw = tw - 2 * m;

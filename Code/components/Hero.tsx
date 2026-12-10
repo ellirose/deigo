@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useRef, useState, type CSSProperties } from "react";
-import { CATS, WORK, type Cat } from "@/lib/work";
+import { PROJECTS, type Kind } from "@/lib/projects";
+import type { WorkItem } from "@/lib/work";
 import { Flag } from "./Brand";
 import CalcadaoWave from "./canvas/CalcadaoWave";
 import PaperStage, { techniqueFor, type StageHandle, type Technique } from "./canvas/PaperStage";
@@ -10,7 +11,10 @@ import { useI18n } from "./i18n";
 import { Icon, type IconName } from "./Icons";
 import { Texture, delay } from "./ui";
 
-const CAT_ICON = Object.fromEntries(CATS.map((c) => [c.id, c.icon])) as Record<Cat | "all", IconName>;
+const KIND_ICON: Record<Kind, IconName> = { web: "web", mobile: "phone" };
+/** The showcase prints every web & mobile project on its own sheet. */
+const STAGE: WorkItem[] = PROJECTS.map((p) => ({ id: p.id, src: p.src, w: p.w, h: p.h, cat: p.kind === "web" ? "web" : "app", title: { en: p.name, pt: p.name, es: p.name } }));
+const COUNT = { web: PROJECTS.filter((p) => p.kind === "web").length, mobile: PROJECTS.filter((p) => p.kind === "mobile").length };
 const TECH_ICON: Record<Technique, IconName> = {
   pageTurn: "page",
   tear: "tear",
@@ -29,10 +33,11 @@ export default function Hero() {
   const anchor = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const control = useRef<StageHandle | null>(null);
-  const [now, setNow] = useState<{ i: number; tech: Technique }>({ i: 0, tech: techniqueFor(WORK[0], 0) });
+  const [now, setNow] = useState<{ i: number; tech: Technique }>({ i: 0, tech: techniqueFor(STAGE[0], 0) });
   const [paused, setPaused] = useState(false);
   const onChange = useCallback((i: number, tech: Technique) => setNow({ i, tech }), []);
-  const item = WORK[now.i];
+  const item = STAGE[now.i];
+  const project = PROJECTS[now.i];
 
   const togglePause = () => {
     const next = !paused;
@@ -54,7 +59,7 @@ export default function Hero() {
       </p>
 
       {/* The paper stage spans the whole hero so dust, shards and pixels can leave the frame */}
-      <PaperStage className="absolute inset-0 z-[1] h-full w-full" items={WORK} anchorRef={anchor} progressRef={bar} controlRef={control} onChange={onChange} />
+      <PaperStage className="absolute inset-0 z-[1] h-full w-full" items={STAGE} anchorRef={anchor} progressRef={bar} controlRef={control} onChange={onChange} />
 
       <div className="pointer-events-none relative z-10 mx-auto grid w-full max-w-[1480px] flex-1 grid-cols-1 content-center gap-7 px-5 pb-[84px] pt-24 sm:px-8 sm:pb-[96px] sm:pt-28 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-[118px] lg:pt-28">
         {/* Copy */}
@@ -63,7 +68,7 @@ export default function Hero() {
             <Flag code="pt" className="size-7" />
             <span>
               {t.hero.eyebrow.split(" · ")[0]}
-              <span className="hidden sm:inline"> · {t.hero.eyebrow.split(" · ")[1]}</span>
+              <span className="hidden sm:max-lg:inline xl:inline"> · {t.hero.eyebrow.split(" · ")[1]}</span>
             </span>
           </p>
 
@@ -88,13 +93,13 @@ export default function Hero() {
           </p>
 
           <div data-reveal style={delay(360)} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-8">
-            <a href="#work" className="btn-primary group">
+            <a href="#projects" className="btn-primary group">
               {t.hero.cta}
               <span className="btn-primary-icon">
                 <Icon name="arrowRight" className="size-5" strokeWidth={3} />
               </span>
             </a>
-            <a href="#journey" className="link-sweep hidden text-lg font-extrabold sm:inline">
+            <a href="#skills" className="link-sweep hidden text-lg font-extrabold sm:inline">
               {t.hero.cta2}
             </a>
           </div>
@@ -102,9 +107,9 @@ export default function Hero() {
           <dl data-reveal style={delay(460)} className="hero-tall-only mt-9 hidden items-center gap-5 lg:flex">
             {(
               [
-                ["20+", t.hero.stat],
-                ["10", t.hero.statYears],
-                [String(WORK.length), t.hero.statPieces],
+                [String(PROJECTS.length), t.hero.statProjects],
+                [String(COUNT.web), t.hero.statWeb],
+                [String(COUNT.mobile), t.hero.statMobile],
               ] as const
             ).map(([v, l], i) => (
               <div key={l} className="flex items-center gap-3">
@@ -118,7 +123,7 @@ export default function Hero() {
 
         {/* Stage footprint: the canvas prints each sheet exactly inside this box */}
         <div className="relative flex h-[clamp(180px,23svh,300px)] items-center justify-center sm:h-[clamp(230px,27svh,360px)] lg:col-span-6 lg:h-full lg:justify-end">
-          <div className="relative aspect-[4/5] h-full lg:mr-[10%] lg:h-[min(62svh,620px)]">
+          <div className="relative aspect-[4/3] h-full lg:mr-[4%] lg:h-auto lg:w-[min(100%,calc(54svh*4/3),680px)]">
             <button
               ref={anchor}
               type="button"
@@ -128,7 +133,7 @@ export default function Hero() {
             />
 
             {/* Polaroid portrait */}
-            <figure data-reveal="left" style={delay(520)} className="pointer-events-auto absolute -left-[56%] bottom-[18%] z-10 w-[50%] sm:-left-[40%] sm:bottom-[4%] sm:w-[44%] lg:-left-[36%]">
+            <figure data-reveal="left" style={delay(520)} className="pointer-events-auto absolute -left-[16%] bottom-[20%] z-10 w-[30%] sm:-left-[26%] sm:bottom-[2%] sm:w-[30%] lg:-left-[12%] lg:-bottom-[8%] lg:w-[25%] xl:-left-[20%] xl:w-[28%]">
               <div className="relative -rotate-[7deg] bg-paper p-[6%] pb-[24%] shadow-lift ring-1 ring-line transition duration-500 hover:-translate-y-1 hover:-rotate-[3deg]">
                 <span aria-hidden className="tape -top-3 left-1/2 -translate-x-1/2 rotate-[3deg]" />
                 <div className="relative aspect-square overflow-hidden bg-mar">
@@ -139,7 +144,7 @@ export default function Hero() {
             </figure>
 
             {/* Pinned studio print */}
-            <figure data-reveal="scale" style={delay(640)} className="pointer-events-auto absolute -right-[13%] -top-[8%] z-10 hidden w-[30%] sm:block">
+            <figure data-reveal="scale" style={delay(640)} className="pointer-events-auto absolute -right-[5%] -top-[16%] z-10 hidden w-[19%] sm:block">
               <div className="relative rotate-[6deg] rounded-[16px] bg-paper p-[6%] shadow-lift ring-1 ring-line transition duration-500 hover:rotate-[2deg]">
                 <span aria-hidden className="pin absolute -top-2 left-1/2 z-10 size-4 -translate-x-1/2 rounded-full bg-coral" />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-sand">
@@ -149,19 +154,19 @@ export default function Hero() {
             </figure>
 
             {/* Now-showing ticket */}
-            <div data-reveal style={delay(760)} className="pointer-events-auto absolute left-1/2 top-[calc(100%-22px)] z-20 w-[min(340px,88vw)] -translate-x-1/2 sm:bottom-[2%] sm:left-[72%] sm:top-auto sm:w-[300px] sm:translate-x-0 lg:-bottom-[10%] lg:left-auto lg:-right-[20%] lg:w-[350px]">
+            <div data-reveal style={delay(760)} className="pointer-events-auto absolute left-1/2 top-[calc(100%-22px)] z-20 w-[min(340px,88vw)] -translate-x-1/2 sm:-bottom-[14%] sm:left-auto sm:-right-[4%] sm:top-auto sm:w-[300px] sm:translate-x-0 lg:-bottom-[16%] lg:-right-[6%] lg:w-[350px]">
               <div className="relative rounded-[24px] bg-paper/95 p-3 shadow-lift ring-1 ring-line backdrop-blur sm:p-4">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-mata text-paper sm:size-12" style={onAccent}>
-                    <Icon name={CAT_ICON[item.cat]} className="size-7" />
+                    <Icon name={KIND_ICON[project.kind]} className="size-7" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center justify-between gap-2 text-[10.5px] font-extrabold uppercase tracking-[.16em] text-muted">
                       <span className="truncate">
-                        {t.hero.showing} · {t.work.filters[item.cat]}
+                        {t.hero.showing} · {t.projects.kinds[project.kind]}
                       </span>
                       <span className="font-mono tracking-normal text-ink">
-                        {pad(now.i + 1)}/{WORK.length}
+                        {pad(now.i + 1)}/{STAGE.length}
                       </span>
                     </p>
                     <p key={now.i} className="ticket-title mt-0.5 truncate font-display text-[1.05rem] font-extrabold leading-tight sm:text-[1.2rem]">
@@ -177,7 +182,7 @@ export default function Hero() {
                     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sol text-ink" style={{ "--icon-accent": "rgb(255 255 255 / .6)" } as CSSProperties}>
                       <Icon name={TECH_ICON[now.tech]} className="size-[18px]" />
                     </span>
-                    <span className="hidden font-bold text-muted xl:inline">{t.hero.leaves}</span>
+                    <span className="hidden whitespace-nowrap font-bold text-muted xl:inline">{t.hero.leaves}</span>
                     <span className="truncate">{t.hero.techniques[now.tech]}</span>
                   </span>
                   <div className="flex shrink-0 items-center gap-1.5">

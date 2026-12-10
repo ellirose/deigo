@@ -7,7 +7,8 @@ import { useI18n } from "./i18n";
 import { Icon, type IconName } from "./Icons";
 import { Kicker, Texture, delay } from "./ui";
 
-const FACT_ICONS: IconName[] = ["pin", "cap", "chat"];
+const FACT_ICONS: IconName[] = ["pin", "layers", "rocket"];
+const GO_TO = ["Next.js", "React Native", "Flutter", "Node.js", "FastAPI", "PostgreSQL", "LangChain", "n8n"];
 
 export default function About() {
   const { t } = useI18n();
@@ -102,12 +103,6 @@ export default function About() {
                 <div>
                   <dt className="text-[11px] font-extrabold uppercase tracking-[.2em] text-muted">{f.label}</dt>
                   <dd className="mt-0.5 flex flex-wrap items-center gap-2 text-[17px] font-extrabold leading-snug">
-                    {i === 2 && (
-                      <span className="flex -space-x-1.5">
-                        <Flag code="pt" className="size-6 ring-2 ring-paper" />
-                        <Flag code="en" className="size-6 ring-2 ring-paper" />
-                      </span>
-                    )}
                     {f.value}
                   </dd>
                 </div>
@@ -116,9 +111,9 @@ export default function About() {
           </dl>
 
           <div data-reveal style={delay(480)} className="mt-8">
-            <p className="text-sm font-extrabold uppercase tracking-[.2em] text-coral">{t.about.learningTitle}</p>
+            <p className="text-sm font-extrabold uppercase tracking-[.2em] text-coral">{t.about.stackTitle}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {t.about.learning.map((l) => (
+              {GO_TO.map((l) => (
                 <li key={l} className="rounded-full bg-paper px-4 py-2 text-[15px] font-bold ring-1 ring-line">
                   {l}
                 </li>

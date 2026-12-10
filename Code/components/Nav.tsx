@@ -7,7 +7,7 @@ import { Icon } from "./Icons";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { Texture } from "./ui";
 
-export const NAV_IDS = ["expertise", "work", "motion", "studio", "journey", "about"] as const;
+export const NAV_IDS = ["projects", "skills", "studio", "work", "process", "about"] as const;
 
 export default function Nav() {
   const { t } = useI18n();
