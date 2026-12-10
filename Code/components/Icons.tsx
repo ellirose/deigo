@@ -284,6 +284,40 @@ const ICONS = {
       <path d="M24 16l7 5-2.7 8.3h-8.6L17 21zM24 16V7.5M31 21l8-3M28.3 29.3l5 7M19.7 29.3l-5 7M17 21l-8-3" />
     </>
   ),
+  server: (
+    <>
+      <A><rect x="10" y="26" width="32" height="14" rx="5" /></A>
+      <rect x="6" y="7" width="36" height="14" rx="5" />
+      <rect x="6" y="27" width="36" height="14" rx="5" />
+      <path d="M26 14h9M26 34h9" />
+      {dot(13, 14)}
+      {dot(13, 34)}
+    </>
+  ),
+  cloud: (
+    <>
+      <A><circle cx="29" cy="22" r="11" /></A>
+      <path d="M14 36h21a8 8 0 0 0 1.5-15.9A11 11 0 0 0 15.3 18 9 9 0 0 0 14 36z" />
+      <path d="M19 42h10M24 36v6" />
+    </>
+  ),
+  brain: (
+    <>
+      <A><circle cx="28" cy="24" r="13" /></A>
+      <path d="M24 10a6 6 0 0 0-11 3 6 6 0 0 0-3 10 6 6 0 0 0 3 10 6 6 0 0 0 11 3z" />
+      <path d="M24 10a6 6 0 0 1 11 3 6 6 0 0 1 3 10 6 6 0 0 1-3 10 6 6 0 0 1-11 3" />
+      <path d="M24 10v26M17 20h7M24 28h7" />
+    </>
+  ),
+  git: (
+    <>
+      <A><circle cx="34" cy="16" r="9" /></A>
+      <circle cx="14" cy="11" r="4.5" />
+      <circle cx="14" cy="37" r="4.5" />
+      <circle cx="34" cy="17" r="4.5" />
+      <path d="M14 15.5v17M34 21.5c0 7-8 7-17.5 12" />
+    </>
+  ),
   expand: <path d="M8 18V8h10M30 8h10v10M40 30v10H30M18 40H8V30" />,
   check: <path d="M10 25l9 9 19-19" />,
   arrowRight: <path d="M8 24h32M28 12l12 12-12 12" />,
