@@ -11,9 +11,9 @@ const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Diego Silveira — Full-Stack Web & Mobile Developer",
+  title: "Diego Silveira — Full-Stack Developer, Graphic Designer & Video Producer",
   description:
-    "São Paulo-based full-stack web and mobile developer building fast, secure web platforms, iOS and Android apps and AI-powered automation. Explore 23 shipped projects.",
+    "São Paulo-based full-stack web & mobile developer, graphic designer and video producer. Explore 23 web and mobile products, 40 design pieces and 22 video spots for client brands.",
 };
 
 export const viewport: Viewport = {

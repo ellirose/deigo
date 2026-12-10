@@ -8,7 +8,7 @@ import { Icon, type IconName } from "./Icons";
 import { Kicker, Texture, delay } from "./ui";
 
 const FACT_ICONS: IconName[] = ["pin", "layers", "rocket"];
-const GO_TO = ["Next.js", "React Native", "Flutter", "Node.js", "FastAPI", "PostgreSQL", "LangChain", "n8n"];
+const GO_TO = ["Next.js", "React Native", "Flutter", "Node.js", "FastAPI", "PostgreSQL", "LangChain", "Figma", "Adobe Illustrator", "Photoshop", "Premiere Pro", "After Effects"];
 
 export default function About() {
   const { t } = useI18n();

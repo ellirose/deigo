@@ -3,6 +3,10 @@
 import { useEffect, useRef, type MutableRefObject, type RefObject } from "react";
 import type { Cat, WorkItem } from "@/lib/work";
 
+/** A sheet on the stage: a web/mobile project, a design piece or a video still. */
+export type StageCat = Cat | "video";
+export type StageItem = Omit<WorkItem, "cat"> & { cat: StageCat };
+
 /* ─────────────────────────────────────────────────────────────────────────────
    PaperStage — every project is printed on a sheet of paper, and each sheet leaves
    the stack with its own technique: prints tear apart, drift away as glittering
@@ -17,7 +21,7 @@ export type StageHandle = { next: () => void; prev: () => void; setPaused: (p: b
 
 const ROTATION: Technique[] = ["tear", "particles", "reform", "pageTurn", "strips", "mosaic", "shatter"];
 
-export function techniqueFor(item: WorkItem, index: number): Technique {
+export function techniqueFor(item: StageItem, index: number): Technique {
   switch (item.cat) {
     case "web":
     case "app":
@@ -32,6 +36,8 @@ export function techniqueFor(item: WorkItem, index: number): Technique {
       return "mosaic";
     case "apparel":
       return (["mosaic", "shatter", "strips", "particles"] as const)[index % 4];
+    case "video":
+      return (["strips", "particles", "shatter"] as const)[index % 3];
   }
 }
 
@@ -42,7 +48,8 @@ const SETTLE_AT: Record<Technique, number> = { pageTurn: 0.12, tear: 0.22, parti
 const SELF_REVEAL: Partial<Record<Technique, true>> = { strips: true, reform: true, mosaic: true };
 const FOCAL = 1700;
 const PAPER = "#FFFDF8";
-const CAT_CODE: Record<Cat, string> = {
+const CAT_CODE: Record<StageCat, string> = {
+  video: "VIDEO · AD FILM",
   web: "WEB · PRODUCT",
   app: "MOBILE APP",
   brand: "BRANDING",
@@ -162,7 +169,7 @@ export default function PaperStage({
   onChange,
   className = "",
 }: {
-  items: WorkItem[];
+  items: StageItem[];
   anchorRef: RefObject<HTMLElement | null>;
   progressRef: RefObject<HTMLElement | null>;
   controlRef: MutableRefObject<StageHandle | null>;
@@ -349,6 +356,23 @@ export default function PaperStage({
       g.strokeStyle = "rgba(28,43,39,.10)";
       g.lineWidth = Math.max(1, td);
       g.strokeRect(ax + 0.5, ay + 0.5, aw - 1, ah - 1);
+      if (items[i].cat === "video") {
+        // Play badge so video stills read as films
+        const r = tw * 0.065;
+        const cx = ax + aw / 2;
+        const cy = ay + ah / 2;
+        g.fillStyle = "rgba(255,253,248,.92)";
+        g.beginPath();
+        g.arc(cx, cy, r, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "#1C2B27";
+        g.beginPath();
+        g.moveTo(cx - r * 0.3, cy - r * 0.45);
+        g.lineTo(cx + r * 0.5, cy);
+        g.lineTo(cx - r * 0.3, cy + r * 0.45);
+        g.closePath();
+        g.fill();
+      }
       const by = ay + ah + band * 0.52;
       g.textBaseline = "middle";
       g.fillStyle = "#1C2B27";

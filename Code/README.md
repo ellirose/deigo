@@ -1,8 +1,8 @@
 # Diego Silveira — Portfolio
 
-Next.js 16 (App Router, Turbopack) + Tailwind CSS 4. Single-page, project-centred portfolio of a full-stack web & mobile developer, in English, Brazilian Portuguese and Spanish.
+Next.js 16 (App Router, Turbopack) + Tailwind CSS 4. Single-page, project-centred portfolio of a full-stack web & mobile developer, graphic designer and video producer, in English, Brazilian Portuguese and Spanish.
 
-Sections: Hero (animated project stage) · Projects · Skills · AI Studio · Motion · Design lab · Numbers · Process · About.
+Sections: Hero (animated stage mixing projects, design pieces and video stills) · Projects · Skills · AI Studio · Motion · Design lab · Numbers · Process · About.
 
 ## Run
 

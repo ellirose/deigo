@@ -2,19 +2,34 @@
 
 import Image from "next/image";
 import { useCallback, useRef, useState, type CSSProperties } from "react";
-import { PROJECTS, type Kind } from "@/lib/projects";
-import type { WorkItem } from "@/lib/work";
+import { PROJECTS } from "@/lib/projects";
+import { FILMS_ORDERED, filmPoster } from "@/lib/studio";
+import { WORK } from "@/lib/work";
 import { Flag } from "./Brand";
 import CalcadaoWave from "./canvas/CalcadaoWave";
-import PaperStage, { techniqueFor, type StageHandle, type Technique } from "./canvas/PaperStage";
+import PaperStage, { techniqueFor, type StageHandle, type StageItem, type Technique } from "./canvas/PaperStage";
 import { useI18n } from "./i18n";
 import { Icon, type IconName } from "./Icons";
 import { Texture, delay } from "./ui";
 
-const KIND_ICON: Record<Kind, IconName> = { web: "web", mobile: "phone" };
-/** The showcase prints every web & mobile project on its own sheet. */
-const STAGE: WorkItem[] = PROJECTS.map((p) => ({ id: p.id, src: p.src, w: p.w, h: p.h, cat: p.kind === "web" ? "web" : "app", title: { en: p.name, pt: p.name, es: p.name } }));
-const COUNT = { web: PROJECTS.filter((p) => p.kind === "web").length, mobile: PROJECTS.filter((p) => p.kind === "mobile").length };
+/* The showcase mixes all three disciplines: every web & mobile project, with a
+   graphic-design piece and a video still dealt in between, so the first sheets
+   already show code, design and film. */
+type Role = "web" | "mobile" | "design" | "video";
+type Sheet = StageItem & { role: Role };
+const DESIGN_PICKS = ["a-monogram-04-final-mark", "bmw-m4-gt3-poster", "rio-de-janeiro-3d-map", "barista-uniform", "glow-3d-fluffy-lettering", "stay-with-me-editorial-poster", "brasil-map-illustration", "angelj-football-jersey"];
+const VIDEO_PICKS = ["animated-boutique-apparel-promotion", "lemon-zest-cake", "mountain-bike-jump", "cotton-pad-skincare", "silver-blonde-cozy-portrait", "pancake-stack-syrup", "soccer-training", "skincare-face-touch"];
+const DESIGN: Sheet[] = DESIGN_PICKS.map((id) => ({ ...WORK.find((w) => w.id === id)!, role: "design" }));
+const VIDEO: Sheet[] = VIDEO_PICKS.map((id) => {
+  const f = FILMS_ORDERED.find((x) => x.id === id)!;
+  return { id: f.id, src: filmPoster(f), w: f.w, h: f.h, cat: "video", title: f.title, role: "video" };
+});
+const STAGE: Sheet[] = PROJECTS.flatMap((p, i) => {
+  const sheet: Sheet = { id: p.id, src: p.src, w: p.w, h: p.h, cat: p.kind === "web" ? "web" : "app", title: { en: p.name, pt: p.name, es: p.name }, role: p.kind };
+  const extra = i % 2 ? VIDEO[(i - 1) / 2] : DESIGN[i / 2];
+  return extra ? [sheet, extra] : [sheet];
+});
+const ROLE_ICON: Record<Role, IconName> = { web: "web", mobile: "phone", design: "pen", video: "film" };
 const TECH_ICON: Record<Technique, IconName> = {
   pageTurn: "page",
   tear: "tear",
@@ -37,7 +52,7 @@ export default function Hero() {
   const [paused, setPaused] = useState(false);
   const onChange = useCallback((i: number, tech: Technique) => setNow({ i, tech }), []);
   const item = STAGE[now.i];
-  const project = PROJECTS[now.i];
+  const kindLabel = item.role === "web" || item.role === "mobile" ? t.projects.kinds[item.role] : t.hero.kinds[item.role];
 
   const togglePause = () => {
     const next = !paused;
@@ -64,12 +79,14 @@ export default function Hero() {
       <div className="pointer-events-none relative z-10 mx-auto grid w-full max-w-[1480px] flex-1 grid-cols-1 content-center gap-7 px-5 pb-[84px] pt-24 sm:px-8 sm:pb-[96px] sm:pt-28 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pb-[118px] lg:pt-28">
         {/* Copy */}
         <div className="pointer-events-auto lg:col-span-6 lg:self-center">
-          <p data-reveal className="inline-flex items-center gap-2.5 rounded-full bg-paper/90 py-1.5 pl-1.5 pr-4 text-[12px] font-extrabold uppercase tracking-[.18em] shadow-soft ring-1 ring-line sm:text-[13px]">
+          {/* Professional title: the full form where the column is wide enough, the short one elsewhere */}
+          <p
+            data-reveal
+            className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-paper/90 py-1.5 pl-1.5 pr-4 text-[10px] font-extrabold uppercase tracking-[.08em] shadow-soft ring-1 ring-line min-[440px]:text-[11px] min-[440px]:tracking-[.12em] md:text-[13px] md:tracking-[.18em] lg:text-[12px] lg:tracking-[.14em] xl:text-[11.5px] xl:tracking-[.12em] min-[1400px]:text-[12.5px] min-[1400px]:tracking-[.14em]"
+          >
             <Flag code="pt" className="size-7" />
-            <span>
-              {t.hero.eyebrow.split(" · ")[0]}
-              <span className="hidden sm:max-lg:inline xl:inline"> · {t.hero.eyebrow.split(" · ")[1]}</span>
-            </span>
+            <span className="sm:max-lg:hidden xl:hidden">{t.hero.eyebrowShort}</span>
+            <span className="hidden sm:max-lg:inline xl:inline">{t.hero.eyebrow}</span>
           </p>
 
           <h1 className="mt-6 font-display text-[clamp(2.5rem,5.9vw,6.6rem)] font-extrabold leading-[.93] tracking-[-0.04em] lg:text-[clamp(3rem,min(5.1vw,9svh),6.2rem)]">
@@ -108,8 +125,8 @@ export default function Hero() {
             {(
               [
                 [String(PROJECTS.length), t.hero.statProjects],
-                [String(COUNT.web), t.hero.statWeb],
-                [String(COUNT.mobile), t.hero.statMobile],
+                [String(WORK.length), t.hero.statDesign],
+                [String(FILMS_ORDERED.length), t.hero.statVideo],
               ] as const
             ).map(([v, l], i) => (
               <div key={l} className="flex items-center gap-3">
@@ -158,12 +175,12 @@ export default function Hero() {
               <div className="relative rounded-[24px] bg-paper/95 p-3 shadow-lift ring-1 ring-line backdrop-blur sm:p-4">
                 <div className="flex items-center gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-mata text-paper sm:size-12" style={onAccent}>
-                    <Icon name={KIND_ICON[project.kind]} className="size-7" />
+                    <Icon name={ROLE_ICON[item.role]} className="size-7" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center justify-between gap-2 text-[10.5px] font-extrabold uppercase tracking-[.16em] text-muted">
                       <span className="truncate">
-                        {t.hero.showing} · {t.projects.kinds[project.kind]}
+                        {t.hero.showing} · {kindLabel}
                       </span>
                       <span className="font-mono tracking-normal text-ink">
                         {pad(now.i + 1)}/{STAGE.length}

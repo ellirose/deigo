@@ -4,14 +4,16 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PROJECTS } from "@/lib/projects";
 import { SKILL_COUNT } from "@/lib/skills";
+import { FILMS_ORDERED } from "@/lib/studio";
+import { WORK } from "@/lib/work";
 import { useI18n } from "./i18n";
 import { Icon, type IconName } from "./Icons";
 import { Kicker, SectionTitle, Texture, delay, useInView } from "./ui";
 
 const STATS: { value: number; prefix: string; suffix: string; icon: IconName; color: string; ring: string }[] = [
   { value: PROJECTS.length, prefix: "", suffix: "", icon: "rocket", color: "text-mata", ring: "border-mata" },
-  { value: PROJECTS.filter((p) => p.kind === "web").length, prefix: "", suffix: "", icon: "web", color: "text-coral", ring: "border-coral" },
-  { value: PROJECTS.filter((p) => p.kind === "mobile").length, prefix: "", suffix: "", icon: "phone", color: "text-azul", ring: "border-azul" },
+  { value: WORK.length, prefix: "", suffix: "", icon: "pen", color: "text-coral", ring: "border-coral" },
+  { value: FILMS_ORDERED.length, prefix: "", suffix: "", icon: "film", color: "text-azul", ring: "border-azul" },
   { value: PROJECTS.filter((p) => p.ai).length, prefix: "", suffix: "", icon: "brain", color: "text-mar", ring: "border-mar" },
   { value: SKILL_COUNT, prefix: "", suffix: "", icon: "code", color: "text-mata", ring: "border-sol" },
   { value: new Set(PROJECTS.map((p) => p.industry)).size, prefix: "", suffix: "", icon: "globe", color: "text-coral", ring: "border-azul" },

@@ -1,16 +1,17 @@
 # Diego Silveira
-**Full-Stack Web & Mobile Developer | AI & Automation**
+**Full-Stack Web & Mobile Developer | Graphic Designer | Video Producer**
 São Paulo, Brazil
 
 
 ## Professional Summary
-Full-stack web and mobile developer who designs, builds and ships complete products: fast, secure web platforms, native and cross-platform iOS and Android apps, APIs and cloud infrastructure, and AI features that make them smarter. Works end to end, from UX and UI through back end, data, deployment and app-store release, for restaurants, clinics, real estate, media, travel, fitness and AI-creativity products.
+Full-stack web and mobile developer, graphic designer and video producer who takes products from idea to market. Builds fast, secure web platforms, native and cross-platform iOS and Android apps, APIs, cloud infrastructure and AI features; designs the brand identities, posters, illustration and apparel around them; and produces the launch videos, motion graphics and AI-generated ad films that promote them. One creative partner from the first sketch to the campaign, for restaurants, clinics, fashion, beauty, real estate, media, travel and fitness brands.
 
 ## Highlights
-- **23** web and mobile products designed, built and shipped
-- **16** web platforms and **7** mobile apps for iOS and Android
+- **23** web and mobile products designed, built and shipped (**16** web platforms, **7** mobile apps)
+- **40** graphic design pieces: brand identities, posters, illustration, uniforms and UI concepts
+- **22** video spots produced for client brands across 7 industries, in every format from 9:16 to 16:9
 - **6** AI-powered products (vision, generative media, recommendations)
-- **80** technologies across front end, back end, cloud, mobile and AI
+- **105** skills and tools across code, design and video
 
 ## Skills
 
@@ -23,19 +24,25 @@ React.js, Next.js, Vue.js, Nuxt.js, Tailwind CSS, UX/UI Integration, Jest (Testi
 ### 3. Back-End & Server Technologies
 Node.js, Express.js, NestJS, PHP, Laravel, Python, Django, FastAPI, REST, GraphQL, SOAP, Authentication (JWT/OAuth)
 
-### 4. Databases & Cloud
+### 4. Graphic Design & Branding
+Brand Identity, Logo Design, Typography, Layout & Editorial, Posters & Social Media, Illustration, Apparel & Uniform Design, Print Production, UI/UX Design, Figma, Adobe Photoshop, Adobe Illustrator, Adobe InDesign
+
+### 5. Video Production & Motion
+Video Editing, Motion Graphics, Storyboarding, Color Grading, Sound Design, Subtitles & Captions, Short-Form Video, AI Video Generation, Art Direction, Adobe Premiere Pro, After Effects, DaVinci Resolve
+
+### 6. Databases & Cloud
 MySQL, MongoDB, PostgreSQL, Redis, Firebase, Supabase, AWS, Vercel, Netlify, Docker, CI/CD, Serverless, Caching
 
-### 5. AI & Automation
+### 7. AI & Automation
 TensorFlow, PyTorch, OpenAI API, ChatGPT, LangChain, LlamaIndex, Hugging Face, RAG, Vector Databases, Multi-Agent Systems, Prompt Engineering, Context Memory, n8n, Zapier, Make, Automation
 
-### 6. Chatbots & Integrations
+### 8. Chatbots & Integrations
 Dialogflow, Rasa, Botpress, Stripe, Webhooks, API Integration, ERP, CRM
 
-### 7. Tools & Methodologies
+### 9. Tools & Methodologies
 Git, GitHub, DevOps, Agile, Cloud Hosting, Performance Monitoring
 
-### 8. Core Mobile Development
+### 10. Core Mobile Development
 - **iOS:** Swift, SwiftUI, UIKit, Xcode
 - **Android:** Kotlin, Java, Android SDK, Android Studio
 - **Cross-platform:** React Native, Flutter (Dart), Expo
@@ -61,3 +68,13 @@ Git, GitHub, DevOps, Agile, Cloud Hosting, Performance Monitoring
 - **Gourmet**, **Risotto** — restaurant experiences with menus and reservations. *Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL*
 - **Kayelux**, **WellSpa** — beauty and spa websites with online booking. *React.js, Next.js, Tailwind CSS, Node.js, MongoDB, Vercel*
 - **Toothcare**, **Law Firm**, **TopModel**, **OCCUPY**, **Wiser University**, **Nurture** — clinic, legal, agency, corporate and education websites. *React.js, Next.js, TypeScript, Redux, Tailwind CSS, Node.js*
+
+### Graphic design
+- **"A" monogram** — brand mark taken from pencil explorations to a construction grid, app icon and interlocked variant.
+- **Posters & social media** — editorial and automotive posters (BMW M4 GT3, F1 blueprint), social collages and campaign graphics.
+- **Illustration** — Rio de Janeiro 3D map, illustrated map of Brasil and character sheets.
+- **Apparel & uniforms** — school, hospitality, corporate, industrial and sports uniform lines.
+
+### Video production
+- **AI ad films** — 22 short-form spots for fashion, food, beauty, jewelry, lifestyle and sports brands: prompted, art-directed, color-graded, edited and delivered in every aspect ratio.
+- **Launch & social video** — explainers, product launches and short-form edits with motion graphics, captions and sound.
