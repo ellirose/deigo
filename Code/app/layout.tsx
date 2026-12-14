@@ -13,7 +13,7 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 export const metadata: Metadata = {
   title: "Diego Silveira — Full-Stack Developer, Graphic Designer & Video Producer",
   description:
-    "São Paulo-based full-stack web & mobile developer, graphic designer and video producer. Explore 23 web and mobile products, 40 design pieces and 22 video spots for client brands.",
+    "São Paulo-based full-stack web & mobile developer, graphic designer and video producer. Explore 23 web and mobile products, 40 design pieces and 31 video spots for client brands.",
 };
 
 export const viewport: Viewport = {

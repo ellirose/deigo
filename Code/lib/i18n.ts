@@ -107,7 +107,7 @@ const en = {
     title: "Stories edited for the speed of the feed.",
     desc: "Launch films, explainers and short-form edits — storyboarded, cut, color-corrected, captioned and delivered in every format a campaign needs.",
     stats: [
-      { value: "22", label: "client spots in the reel library" },
+      { value: "31", label: "client spots in the reel library" },
       { value: "9:16", label: "to 16:9, cut for every feed" },
     ],
     tracks: ["Titles", "Footage", "Music", "Voice"],
@@ -119,13 +119,13 @@ const en = {
   studio: {
     kicker: "AI Video Studio",
     title: "Ad films, generated and directed with AI.",
-    desc: "Short-form spots for fashion, food, beauty, jewelry and sports brands — prompted, art-directed, graded and cut for the feed in every aspect ratio.",
+    desc: "Short-form spots for tech, fashion, food, beauty, jewelry, travel and sports brands — prompted, art-directed, graded and cut for the feed in every aspect ratio.",
     stats: [
-      { value: "22", label: "client spots" },
-      { value: "7", label: "industries" },
+      { value: "31", label: "client spots" },
+      { value: "8", label: "industries" },
       { value: "9:16", label: "to 16:9, feed-ready" },
     ],
-    cats: { all: "All", clothing: "Fashion", characters: "AI characters", food: "Food & grocery", beauty: "Beauty & wellness", jewelry: "Jewelry", lifestyle: "Lifestyle", sports: "Sports" },
+    cats: { all: "All", products: "Product ads", clothing: "Fashion", characters: "AI characters", food: "Food & grocery", beauty: "Beauty & wellness", jewelry: "Jewelry", lifestyle: "Lifestyle", sports: "Sports" },
     now: "Now screening",
     next: "Next film",
     prev: "Previous film",
@@ -141,6 +141,7 @@ const en = {
     hint: "Hover to preview · select to screen",
     wall: "The reel wall",
     playing: "Playing",
+    fresh: "New",
   },
   impact: {
     kicker: "By the numbers",
@@ -298,7 +299,7 @@ const pt: Dict = {
     title: "Histórias editadas na velocidade do feed.",
     desc: "Filmes de lançamento, explicativos e vídeos curtos — com storyboard, corte, correção de cor, legendas e entrega em todos os formatos que a campanha pede.",
     stats: [
-      { value: "22", label: "peças de clientes no acervo" },
+      { value: "31", label: "peças de clientes no acervo" },
       { value: "9:16", label: "a 16:9, cortes para cada feed" },
     ],
     tracks: ["Títulos", "Imagens", "Música", "Voz"],
@@ -310,13 +311,13 @@ const pt: Dict = {
   studio: {
     kicker: "Estúdio de vídeo IA",
     title: "Filmes publicitários gerados e dirigidos com IA.",
-    desc: "Peças curtas para marcas de moda, alimentos, beleza, joias e esporte — com prompts, direção de arte, cor e edição para o feed em todos os formatos.",
+    desc: "Peças curtas para marcas de tecnologia, moda, alimentos, beleza, joias, viagem e esporte — com prompts, direção de arte, cor e edição para o feed em todos os formatos.",
     stats: [
-      { value: "22", label: "peças para clientes" },
-      { value: "7", label: "segmentos" },
+      { value: "31", label: "peças para clientes" },
+      { value: "8", label: "segmentos" },
       { value: "9:16", label: "a 16:9, prontos para o feed" },
     ],
-    cats: { all: "Todos", clothing: "Moda", characters: "Personagens IA", food: "Alimentos", beauty: "Beleza & bem-estar", jewelry: "Joias", lifestyle: "Lifestyle", sports: "Esporte" },
+    cats: { all: "Todos", products: "Produtos", clothing: "Moda", characters: "Personagens IA", food: "Alimentos", beauty: "Beleza & bem-estar", jewelry: "Joias", lifestyle: "Lifestyle", sports: "Esporte" },
     now: "Em cartaz",
     next: "Próximo filme",
     prev: "Filme anterior",
@@ -332,6 +333,7 @@ const pt: Dict = {
     hint: "Passe o mouse para a prévia · selecione para exibir",
     wall: "Mural de filmes",
     playing: "Exibindo",
+    fresh: "Novo",
   },
   impact: {
     kicker: "Em números",
@@ -487,7 +489,7 @@ const es: Dict = {
     title: "Historias editadas a la velocidad del feed.",
     desc: "Films de lanzamiento, explicativos y piezas cortas — con storyboard, montaje, corrección de color, subtítulos y entrega en todos los formatos que pide una campaña.",
     stats: [
-      { value: "22", label: "spots de clientes en el archivo" },
+      { value: "31", label: "spots de clientes en el archivo" },
       { value: "9:16", label: "a 16:9, cortes para cada feed" },
     ],
     tracks: ["Títulos", "Metraje", "Música", "Voz"],
@@ -499,13 +501,13 @@ const es: Dict = {
   studio: {
     kicker: "Estudio de vídeo IA",
     title: "Spots publicitarios generados y dirigidos con IA.",
-    desc: "Piezas cortas para marcas de moda, alimentación, belleza, joyería y deporte — con prompts, dirección de arte, color y montaje para el feed en todos los formatos.",
+    desc: "Piezas cortas para marcas de tecnología, moda, alimentación, belleza, joyería, viajes y deporte — con prompts, dirección de arte, color y montaje para el feed en todos los formatos.",
     stats: [
-      { value: "22", label: "spots para clientes" },
-      { value: "7", label: "sectores" },
+      { value: "31", label: "spots para clientes" },
+      { value: "8", label: "sectores" },
       { value: "9:16", label: "a 16:9, listos para el feed" },
     ],
-    cats: { all: "Todos", clothing: "Moda", characters: "Personajes IA", food: "Alimentación", beauty: "Belleza y bienestar", jewelry: "Joyería", lifestyle: "Lifestyle", sports: "Deporte" },
+    cats: { all: "Todos", products: "Productos", clothing: "Moda", characters: "Personajes IA", food: "Alimentación", beauty: "Belleza y bienestar", jewelry: "Joyería", lifestyle: "Lifestyle", sports: "Deporte" },
     now: "En pantalla",
     next: "Siguiente spot",
     prev: "Spot anterior",
@@ -521,6 +523,7 @@ const es: Dict = {
     hint: "Pasa el cursor para verlo · selecciona para proyectar",
     wall: "Muro de spots",
     playing: "En pantalla",
+    fresh: "Nuevo",
   },
   impact: {
     kicker: "En cifras",

@@ -14,12 +14,44 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const clock = (s: number) => `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}`;
 const onDark = { "--icon-accent": "rgb(255 194 61 / .35)" } as CSSProperties;
 
+/** Wall column count, matching the old columns-2 / md:columns-3 / xl:columns-4. */
+function useWallColumns() {
+  const [cols, setCols] = useState(4);
+  useEffect(() => {
+    const md = matchMedia("(min-width: 768px)");
+    const xl = matchMedia("(min-width: 1280px)");
+    const update = () => setCols(xl.matches ? 4 : md.matches ? 3 : 2);
+    update();
+    md.addEventListener("change", update);
+    xl.addEventListener("change", update);
+    return () => {
+      md.removeEventListener("change", update);
+      xl.removeEventListener("change", update);
+    };
+  }, []);
+  return cols;
+}
+
+/** Masonry that fills row by row: each film drops into the currently shortest
+    column, so the first films in the list (the newest) form the top rows. */
+function toColumns(list: Film[], cols: number): Film[][] {
+  const out: Film[][] = Array.from({ length: cols }, () => []);
+  const height = new Array(cols).fill(0);
+  for (const f of list) {
+    const c = height.indexOf(Math.min(...height));
+    out[c].push(f);
+    height[c] += (f.h > f.w ? 1.25 : f.h / f.w + 0.16) + 0.3; // tile + frame + caption, in column widths
+  }
+  return out;
+}
+
 export default function Studio() {
   const { t, lang } = useI18n();
   const [cat, setCat] = useState<StudioCat | "all">("all");
   const list = useMemo(() => (cat === "all" ? FILMS_ORDERED : FILMS_ORDERED.filter((f) => f.cat === cat)), [cat]);
   const [id, setId] = useState(FILMS_ORDERED[0].id);
   const [auto, setAuto] = useState(true);
+  const cols = useWallColumns();
   const stage = useRef<HTMLDivElement>(null);
   const film = FILMS_ORDERED.find((f) => f.id === id) ?? FILMS_ORDERED[0];
   const pos = Math.max(0, list.findIndex((f) => f.id === id));
@@ -182,9 +214,13 @@ export default function Studio() {
           </div>
         </div>
 
-        <div className="mt-10 columns-2 gap-4 sm:gap-6 md:columns-3 xl:columns-4">
-          {list.map((f) => (
-            <Tile key={f.id} film={f} lang={lang} active={f.id === id} catLabel={t.studio.cats[f.cat]} openLabel={t.studio.open} playingLabel={t.studio.playing} onSelect={() => select(f)} />
+        <div className="mt-10 flex items-start gap-4 sm:gap-6">
+          {toColumns(list, cols).map((column, c) => (
+            <div key={c} className="min-w-0 flex-1">
+              {column.map((f) => (
+                <Tile key={f.id} film={f} lang={lang} active={f.id === id} catLabel={t.studio.cats[f.cat]} openLabel={t.studio.open} playingLabel={t.studio.playing} freshLabel={t.studio.fresh} onSelect={() => select(f)} />
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -375,6 +411,7 @@ function Tile({
   catLabel,
   openLabel,
   playingLabel,
+  freshLabel,
   onSelect,
 }: {
   film: Film;
@@ -383,6 +420,7 @@ function Tile({
   catLabel: string;
   openLabel: string;
   playingLabel: string;
+  freshLabel: string;
   onSelect: () => void;
 }) {
   const v = useRef<HTMLVideoElement>(null);
@@ -409,6 +447,9 @@ function Tile({
       <span aria-hidden className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 scale-75 place-items-center rounded-full bg-paper/90 text-ink opacity-0 shadow-lift backdrop-blur transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
         <Icon name="playSolid" className="size-5" />
       </span>
+      {film.fresh && (
+        <span className={`absolute rounded-full bg-coral ${portrait ? "left-1/2 top-[13%] -translate-x-1/2" : "left-3 top-3"} px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[.16em] text-paper shadow-lift`}>{freshLabel}</span>
+      )}
       {active && (
         <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-sol px-3 py-1 text-[11px] font-extrabold uppercase tracking-[.16em] text-ink shadow-lift">
           <span className="eq" aria-hidden>

@@ -4,7 +4,7 @@ import type { Lang } from "./i18n";
 /* AI ad films produced for clients. Each clip ships as a 1280px main file, a small
    hover-preview loop and a poster frame in /public/studio. */
 
-export type StudioCat = "clothing" | "characters" | "food" | "beauty" | "jewelry" | "lifestyle" | "sports";
+export type StudioCat = "products" | "clothing" | "characters" | "food" | "beauty" | "jewelry" | "lifestyle" | "sports";
 
 export type Film = {
   id: string;
@@ -13,10 +13,25 @@ export type Film = {
   h: number;
   dur: number;
   title: Record<Lang, string>;
+  /** Latest batch: listed first and tagged "New". */
+  fresh?: boolean;
 };
 
 const T = (en: string, pt: string, es: string): Record<Lang, string> => ({ en, pt, es });
 const F = (cat: StudioCat, id: string, w: number, h: number, dur: number, title: Record<Lang, string>): Film => ({ id, cat, w, h, dur, title });
+
+/** Newest AI films — always shown at the top of the studio. */
+const LATEST: Film[] = [
+  F("sports", "figure-skating-routine", 720, 1280, 10.1, T("Figure skating routine", "Apresentação de patinação artística", "Rutina de patinaje artístico")),
+  F("products", "dash-cam-unboxing", 1280, 720, 5.1, T("Dash cam unboxing", "Unboxing de câmera veicular", "Unboxing de cámara para auto")),
+  F("lifestyle", "around-the-world-selfies", 712, 1280, 35.7, T("Around-the-world selfies", "Selfies pelo mundo", "Selfies por el mundo")),
+  F("beauty", "skincare-cream-review", 1280, 720, 12.9, T("Face cream review", "Review de creme facial", "Reseña de crema facial")),
+  F("products", "gaming-audio-setup", 1280, 720, 5.1, T("Gaming audio mixer", "Mixer de áudio gamer", "Mezclador de audio gamer")),
+  F("lifestyle", "new-year-fireworks-toast", 714, 1280, 5.9, T("New Year fireworks toast", "Brinde de Ano-Novo com fogos", "Brindis de Año Nuevo con fuegos")),
+  F("products", "creatine-gummies-gym", 1280, 720, 5.1, T("Creatine gummies at the gym", "Gomas de creatina na academia", "Gomitas de creatina en el gimnasio")),
+  F("products", "handheld-vacuum-sealer", 1280, 720, 5.1, T("Handheld vacuum sealer", "Seladora a vácuo portátil", "Selladora al vacío portátil")),
+  F("products", "penguin-drone-pilot", 1280, 732, 10.1, T("Penguin drone pilot", "Pinguim piloto de drone", "Pingüino piloto de dron")),
+].map((f) => ({ ...f, fresh: true }));
 
 const FILMS: Film[] = [
   F("clothing", "animated-boutique-apparel-promotion", 1280, 720, 7.4, T("Boutique apparel promo", "Promo de boutique", "Promo de boutique")),
@@ -53,10 +68,12 @@ function interleave(items: Film[]): Film[] {
   return out;
 }
 
-export const FILMS_ORDERED = interleave(FILMS);
+/** Latest films first, then the archive — each mixed across categories. */
+export const FILMS_ORDERED = [...interleave(LATEST), ...interleave(FILMS)];
 
 export const STUDIO_CATS: { id: StudioCat | "all"; icon: IconName }[] = [
   { id: "all", icon: "grid" },
+  { id: "products", icon: "box" },
   { id: "clothing", icon: "hanger" },
   { id: "characters", icon: "face" },
   { id: "food", icon: "cake" },

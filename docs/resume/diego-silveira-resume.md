@@ -9,7 +9,7 @@ Full-stack web and mobile developer, graphic designer and video producer who tak
 ## Highlights
 - **23** web and mobile products designed, built and shipped (**16** web platforms, **7** mobile apps)
 - **40** graphic design pieces: brand identities, posters, illustration, uniforms and UI concepts
-- **22** video spots produced for client brands across 7 industries, in every format from 9:16 to 16:9
+- **31** video spots produced for client brands across 8 categories, in every format from 9:16 to 16:9
 - **6** AI-powered products (vision, generative media, recommendations)
 - **105** skills and tools across code, design and video
 
@@ -76,5 +76,5 @@ Git, GitHub, DevOps, Agile, Cloud Hosting, Performance Monitoring
 - **Apparel & uniforms** — school, hospitality, corporate, industrial and sports uniform lines.
 
 ### Video production
-- **AI ad films** — 22 short-form spots for fashion, food, beauty, jewelry, lifestyle and sports brands: prompted, art-directed, color-graded, edited and delivered in every aspect ratio.
+- **AI ad films** — 31 short-form spots for tech products, fashion, food, beauty, jewelry, travel, lifestyle and sports brands: prompted, art-directed, color-graded, edited and delivered in every aspect ratio.
 - **Launch & social video** — explainers, product launches and short-form edits with motion graphics, captions and sound.
